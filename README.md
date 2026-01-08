@@ -58,38 +58,67 @@ python scripts/generate_palette.py #3B82F6 scale
 
 ## Installation
 
-### For Claude Code Users
+### Method 1: From Release (Easiest) ⭐
 
-1. **Download the skill file:**
-   ```bash
-   # If you have the .skill file
-   cp color-palette.skill ~/.claude/plugins/cache/anthropic-agent-skills/example-skills/[VERSION]/skills/
+Perfect for end users who just want to use the skill:
 
-   # Or clone and copy the directory
-   git clone https://github.com/YOUR_USERNAME/color-palette-skill.git
-   cp -r color-palette-skill/color-palette ~/.claude/plugins/cache/anthropic-agent-skills/example-skills/[VERSION]/skills/
-   ```
+1. **Download the `.skill` file** from the [latest release](https://github.com/nhatmobile1/color-palette-skill/releases)
 
-2. **Find your version:**
+2. **Find your Claude Code skills directory:**
    ```bash
    ls ~/.claude/plugins/cache/anthropic-agent-skills/example-skills/
    ```
-   Use the hash directory (e.g., `69c0b1a06741`)
+   Note the hash directory (e.g., `69c0b1a06741`)
 
-3. **Verify installation:**
+3. **Extract the skill:**
    ```bash
-   ls ~/.claude/plugins/cache/anthropic-agent-skills/example-skills/[VERSION]/skills/color-palette
+   # Navigate to skills directory
+   cd ~/.claude/plugins/cache/anthropic-agent-skills/example-skills/[YOUR_VERSION]/skills/
+
+   # Extract the .skill file (it's a zip archive)
+   unzip ~/Downloads/color-palette.skill
+   ```
+
+4. **Verify installation:**
+   ```bash
+   ls ~/.claude/plugins/cache/anthropic-agent-skills/example-skills/[YOUR_VERSION]/skills/color-palette
    ```
 
 The skill will automatically be available in all future Claude Code sessions.
 
-### Manual Installation
+### Method 2: From Source (For Developers)
 
-If you prefer to use the scripts independently:
+Perfect if you want to modify the skill or contribute:
+
+1. **Clone the repository:**
+   ```bash
+   git clone https://github.com/nhatmobile1/color-palette-skill.git
+   ```
+
+2. **Find your Claude Code skills directory:**
+   ```bash
+   ls ~/.claude/plugins/cache/anthropic-agent-skills/example-skills/
+   ```
+   Note the hash directory (e.g., `69c0b1a06741`)
+
+3. **Copy to Claude Code skills directory:**
+   ```bash
+   # Replace [YOUR_VERSION] with actual hash from step 2
+   cp -r color-palette-skill ~/.claude/plugins/cache/anthropic-agent-skills/example-skills/[YOUR_VERSION]/skills/color-palette
+   ```
+
+4. **Verify installation:**
+   ```bash
+   ls ~/.claude/plugins/cache/anthropic-agent-skills/example-skills/[YOUR_VERSION]/skills/color-palette
+   ```
+
+### Method 3: Standalone Scripts
+
+If you prefer to use the scripts independently without Claude Code:
 
 ```bash
-git clone https://github.com/YOUR_USERNAME/color-palette-skill.git
-cd color-palette-skill/color-palette/scripts
+git clone https://github.com/nhatmobile1/color-palette-skill.git
+cd color-palette-skill/scripts
 python check_contrast.py #000000 #FFFFFF normal
 python generate_palette.py #3B82F6 scale
 ```
